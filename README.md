@@ -1,5 +1,8 @@
 # CityCar: car rental website
 
+Live site: https://citycar.onrender.com  
+Code: https://github.com/nartilek/citycar-course-project
+
 Course project for **Fundamentals of Web Technologies**.
 Topic 13: **Car Rental Website**. A car catalog and a form to send a rental request.
 
@@ -72,7 +75,7 @@ python -m unittest -v
 
 ## Public version (Render)
 
-The site runs on Render.com, so anybody can open it. The team laptop is not used and is not open to the internet.
+The site runs on Render.com, so anybody can open it: https://citycar.onrender.com The team laptop is not used and is not open to the internet.
 
 The file `render.yaml` has all settings. Render runs `pip install -r requirements.txt` and then `gunicorn app:app`.
 `SECRET_KEY` and `ADMIN_PASSWORD` are random values from Render. They are not in the code.
