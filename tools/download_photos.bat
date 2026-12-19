@@ -1,0 +1,5 @@
+@echo off
+cd /d "%~dp0"
+set PY=python
+where python >nul 2>nul || set PY=py
+%PY% download_photos.py > download_log.txt 2>&1

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Car - CityCar</title>
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header id="site-header"></header>
+    <section class="page-head">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="cars.html">Cars</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="crumb">...</li>
+                </ol>
+            </nav>
+            <h1 class="mb-1" id="car-title">&nbsp;</h1>
+            <p id="car-rating">&nbsp;</p>
+        </div>
+    </section>
+
+    <main class="container flex-grow-1 py-5">
+        <div id="car-error"></div>
+
+        <!-- Car details (AJAX /api/cars/<id>) -->
+        <article class="row g-4" id="car" hidden>
+            <div class="col-lg-7 reveal">
+                <div class="detail-photo"><img id="car-image" src="images/cars/placeholder.svg" alt=""></div>
+                <p class="photo-credit mt-2 mb-4" id="car-credit"></p>
+                <h2 class="h4 fw-bold">About this car</h2>
+                <p id="car-description" class="text-muted-cc"></p>
+                <div class="spec-grid" id="car-specs"></div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card card-body form-card sticky-box reveal" style="--i:1">
+                    <span class="badge badge-cc align-self-start mb-2" id="car-category"></span>
+                    <p class="car-price mb-1" id="car-price"></p>
+                    <p class="small text-muted-cc">Insurance is in the price. You get the car at 10:00.</p>
+                    <a class="btn btn-cc btn-lg w-100 mb-2" id="rent-link" href="booking.html"><i class="bi bi-calendar-check"></i> Rent this car</a>
+                    <a class="btn btn-outline-secondary w-100" href="cars.html">Back to all cars</a>
+                </div>
+            </div>
+        </article>
+
+        <div class="row g-4 mt-2">
+            <!-- Reviews (AJAX: GET and POST) -->
+            <section class="col-lg-7" aria-labelledby="reviews-title">
+                <h2 id="reviews-title" class="h4 fw-bold mb-3">Reviews</h2>
+                <div id="review-form-box" class="mb-4"></div>
+                <div id="reviews" aria-live="polite"></div>
+            </section>
+
+            <!-- Public API: NHTSA vPIC, a list of car models -->
+            <section class="col-lg-5" aria-labelledby="models-title">
+                <div class="card card-body form-card reveal">
+                    <h2 id="models-title" class="h5 fw-bold"><i class="bi bi-globe2"></i> Models of this brand</h2>
+                    <p class="small text-muted-cc">This list comes from the free
+                        <a href="https://vpic.nhtsa.dot.gov/api/" target="_blank" rel="noopener">NHTSA vPIC API</a>
+                        (USA road safety agency).</p>
+                    <div id="models" aria-live="polite"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/common.js"></script>
+    <script src="js/car.js"></script>
+</body>
+</html>

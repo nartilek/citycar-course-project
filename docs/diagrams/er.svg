@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1140" font-family="DejaVu Sans, Arial">
+<rect width="1600" height="1140" fill="#f4f5f7"/>
+<text x="60" y="64" font-size="40" font-weight="700" fill="#1e324d">CityCar database: ER model</text>
+<text x="60" y="100" font-size="20" fill="#526880">SQLite · 7 tables · one-to-many links (1 - N) with foreign keys</text>
+<path d="M400,201.0 H480.0 V231.0 H560" fill="none" stroke="#0d6efd" stroke-width="2.5"/>
+<text x="414" y="195.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">1</text>
+<text x="546" y="225.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">N</text>
+<path d="M60,201.0 H20 V731.0 H60" fill="none" stroke="#0d6efd" stroke-width="2.5"/>
+<text x="46" y="195.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">1</text>
+<text x="46" y="725.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">N</text>
+<path d="M1080,421.0 H990.0 V261.0 H900" fill="none" stroke="#0d6efd" stroke-width="2.5"/>
+<text x="1066" y="415.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">1</text>
+<text x="914" y="255.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">N</text>
+<path d="M1080,421.0 H1030 V1010 H480 V761.0 H400" fill="none" stroke="#0d6efd" stroke-width="2.5"/>
+<text x="1066" y="415.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">1</text>
+<text x="414" y="755.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">N</text>
+<path d="M1420,201.0 H1470 V451.0 H1420" fill="none" stroke="#0d6efd" stroke-width="2.5"/>
+<text x="1434" y="195.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">1</text>
+<text x="1434" y="445.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">N</text>
+<path d="M900,781.0 H950 V291.0 H900" fill="none" stroke="#0d6efd" stroke-width="2.5"/>
+<text x="914" y="775.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">1</text>
+<text x="914" y="285.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">N</text>
+<path d="M900,781.0 H950 V321.0 H900" fill="none" stroke="#0d6efd" stroke-width="2.5"/>
+<text x="914" y="775.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">1</text>
+<text x="914" y="315.0" font-size="17" font-weight="700" fill="#0d6efd" text-anchor="middle">N</text>
+<rect x="60" y="140" width="340" height="286" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M60,186 V150 Q60,140 70,140 H390 Q400,140 400,150 V186 Z" fill="#1e324d"/>
+<text x="76" y="171" font-size="20" font-weight="700" fill="#fff">users</text>
+<text x="76" y="207" font-size="16" fill="#b8860b" font-weight="700">id</text>
+<text x="386" y="207" font-size="13" fill="#526880" text-anchor="end">PK</text>
+<line x1="60" y1="216" x2="400" y2="216" stroke="#e4e8ed"/>
+<text x="76" y="237" font-size="16" fill="#292929" font-weight="400">full_name</text>
+<line x1="60" y1="246" x2="400" y2="246" stroke="#e4e8ed"/>
+<text x="76" y="267" font-size="16" fill="#292929" font-weight="400">email</text>
+<text x="386" y="267" font-size="13" fill="#526880" text-anchor="end">UNIQUE</text>
+<line x1="60" y1="276" x2="400" y2="276" stroke="#e4e8ed"/>
+<text x="76" y="297" font-size="16" fill="#292929" font-weight="400">phone</text>
+<line x1="60" y1="306" x2="400" y2="306" stroke="#e4e8ed"/>
+<text x="76" y="327" font-size="16" fill="#292929" font-weight="400">birth_year</text>
+<line x1="60" y1="336" x2="400" y2="336" stroke="#e4e8ed"/>
+<text x="76" y="357" font-size="16" fill="#292929" font-weight="400">password_hash</text>
+<line x1="60" y1="366" x2="400" y2="366" stroke="#e4e8ed"/>
+<text x="76" y="387" font-size="16" fill="#292929" font-weight="400">role</text>
+<line x1="60" y1="396" x2="400" y2="396" stroke="#e4e8ed"/>
+<text x="76" y="417" font-size="16" fill="#292929" font-weight="400">created_at</text>
+<rect x="560" y="140" width="340" height="406" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M560,186 V150 Q560,140 570,140 H890 Q900,140 900,150 V186 Z" fill="#1e324d"/>
+<text x="576" y="171" font-size="20" font-weight="700" fill="#fff">rental_requests</text>
+<text x="576" y="207" font-size="16" fill="#b8860b" font-weight="700">id</text>
+<text x="886" y="207" font-size="13" fill="#526880" text-anchor="end">PK</text>
+<line x1="560" y1="216" x2="900" y2="216" stroke="#e4e8ed"/>
+<text x="576" y="237" font-size="16" fill="#0d6efd" font-weight="700">user_id</text>
+<text x="886" y="237" font-size="13" fill="#526880" text-anchor="end">FK</text>
+<line x1="560" y1="246" x2="900" y2="246" stroke="#e4e8ed"/>
+<text x="576" y="267" font-size="16" fill="#0d6efd" font-weight="700">car_id</text>
+<text x="886" y="267" font-size="13" fill="#526880" text-anchor="end">FK</text>
+<line x1="560" y1="276" x2="900" y2="276" stroke="#e4e8ed"/>
+<text x="576" y="297" font-size="16" fill="#0d6efd" font-weight="700">pickup_location_id</text>
+<text x="886" y="297" font-size="13" fill="#526880" text-anchor="end">FK</text>
+<line x1="560" y1="306" x2="900" y2="306" stroke="#e4e8ed"/>
+<text x="576" y="327" font-size="16" fill="#0d6efd" font-weight="700">return_location_id</text>
+<text x="886" y="327" font-size="13" fill="#526880" text-anchor="end">FK</text>
+<line x1="560" y1="336" x2="900" y2="336" stroke="#e4e8ed"/>
+<text x="576" y="357" font-size="16" fill="#292929" font-weight="400">start_date</text>
+<line x1="560" y1="366" x2="900" y2="366" stroke="#e4e8ed"/>
+<text x="576" y="387" font-size="16" fill="#292929" font-weight="400">end_date</text>
+<line x1="560" y1="396" x2="900" y2="396" stroke="#e4e8ed"/>
+<text x="576" y="417" font-size="16" fill="#292929" font-weight="400">days</text>
+<line x1="560" y1="426" x2="900" y2="426" stroke="#e4e8ed"/>
+<text x="576" y="447" font-size="16" fill="#292929" font-weight="400">total_price</text>
+<line x1="560" y1="456" x2="900" y2="456" stroke="#e4e8ed"/>
+<text x="576" y="477" font-size="16" fill="#292929" font-weight="400">comment</text>
+<line x1="560" y1="486" x2="900" y2="486" stroke="#e4e8ed"/>
+<text x="576" y="507" font-size="16" fill="#292929" font-weight="400">status</text>
+<line x1="560" y1="516" x2="900" y2="516" stroke="#e4e8ed"/>
+<text x="576" y="537" font-size="16" fill="#292929" font-weight="400">created_at</text>
+<rect x="60" y="640" width="340" height="226" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M60,686 V650 Q60,640 70,640 H390 Q400,640 400,650 V686 Z" fill="#1e324d"/>
+<text x="76" y="671" font-size="20" font-weight="700" fill="#fff">reviews</text>
+<text x="76" y="707" font-size="16" fill="#b8860b" font-weight="700">id</text>
+<text x="386" y="707" font-size="13" fill="#526880" text-anchor="end">PK</text>
+<line x1="60" y1="716" x2="400" y2="716" stroke="#e4e8ed"/>
+<text x="76" y="737" font-size="16" fill="#0d6efd" font-weight="700">user_id</text>
+<text x="386" y="737" font-size="13" fill="#526880" text-anchor="end">FK</text>
+<line x1="60" y1="746" x2="400" y2="746" stroke="#e4e8ed"/>
+<text x="76" y="767" font-size="16" fill="#0d6efd" font-weight="700">car_id</text>
+<text x="386" y="767" font-size="13" fill="#526880" text-anchor="end">FK</text>
+<line x1="60" y1="776" x2="400" y2="776" stroke="#e4e8ed"/>
+<text x="76" y="797" font-size="16" fill="#292929" font-weight="400">rating</text>
+<text x="386" y="797" font-size="13" fill="#526880" text-anchor="end">(1–5)</text>
+<line x1="60" y1="806" x2="400" y2="806" stroke="#e4e8ed"/>
+<text x="76" y="827" font-size="16" fill="#292929" font-weight="400">text</text>
+<line x1="60" y1="836" x2="400" y2="836" stroke="#e4e8ed"/>
+<text x="76" y="857" font-size="16" fill="#292929" font-weight="400">created_at</text>
+<rect x="560" y="720" width="340" height="166" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M560,766 V730 Q560,720 570,720 H890 Q900,720 900,730 V766 Z" fill="#1e324d"/>
+<text x="576" y="751" font-size="20" font-weight="700" fill="#fff">locations</text>
+<text x="576" y="787" font-size="16" fill="#b8860b" font-weight="700">id</text>
+<text x="886" y="787" font-size="13" fill="#526880" text-anchor="end">PK</text>
+<line x1="560" y1="796" x2="900" y2="796" stroke="#e4e8ed"/>
+<text x="576" y="817" font-size="16" fill="#292929" font-weight="400">name</text>
+<line x1="560" y1="826" x2="900" y2="826" stroke="#e4e8ed"/>
+<text x="576" y="847" font-size="16" fill="#292929" font-weight="400">address</text>
+<line x1="560" y1="856" x2="900" y2="856" stroke="#e4e8ed"/>
+<text x="576" y="877" font-size="16" fill="#292929" font-weight="400">working_hours</text>
+<rect x="1080" y="140" width="340" height="136" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M1080,186 V150 Q1080,140 1090,140 H1410 Q1420,140 1420,150 V186 Z" fill="#1e324d"/>
+<text x="1096" y="171" font-size="20" font-weight="700" fill="#fff">categories</text>
+<text x="1096" y="207" font-size="16" fill="#b8860b" font-weight="700">id</text>
+<text x="1406" y="207" font-size="13" fill="#526880" text-anchor="end">PK</text>
+<line x1="1080" y1="216" x2="1420" y2="216" stroke="#e4e8ed"/>
+<text x="1096" y="237" font-size="16" fill="#292929" font-weight="400">name</text>
+<text x="1406" y="237" font-size="13" fill="#526880" text-anchor="end">UNIQUE</text>
+<line x1="1080" y1="246" x2="1420" y2="246" stroke="#e4e8ed"/>
+<text x="1096" y="267" font-size="16" fill="#292929" font-weight="400">description</text>
+<rect x="1080" y="360" width="340" height="466" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M1080,406 V370 Q1080,360 1090,360 H1410 Q1420,360 1420,370 V406 Z" fill="#1e324d"/>
+<text x="1096" y="391" font-size="20" font-weight="700" fill="#fff">cars</text>
+<text x="1096" y="427" font-size="16" fill="#b8860b" font-weight="700">id</text>
+<text x="1406" y="427" font-size="13" fill="#526880" text-anchor="end">PK</text>
+<line x1="1080" y1="436" x2="1420" y2="436" stroke="#e4e8ed"/>
+<text x="1096" y="457" font-size="16" fill="#0d6efd" font-weight="700">category_id</text>
+<text x="1406" y="457" font-size="13" fill="#526880" text-anchor="end">FK</text>
+<line x1="1080" y1="466" x2="1420" y2="466" stroke="#e4e8ed"/>
+<text x="1096" y="487" font-size="16" fill="#292929" font-weight="400">brand</text>
+<line x1="1080" y1="496" x2="1420" y2="496" stroke="#e4e8ed"/>
+<text x="1096" y="517" font-size="16" fill="#292929" font-weight="400">model</text>
+<line x1="1080" y1="526" x2="1420" y2="526" stroke="#e4e8ed"/>
+<text x="1096" y="547" font-size="16" fill="#292929" font-weight="400">year</text>
+<line x1="1080" y1="556" x2="1420" y2="556" stroke="#e4e8ed"/>
+<text x="1096" y="577" font-size="16" fill="#292929" font-weight="400">engine</text>
+<line x1="1080" y1="586" x2="1420" y2="586" stroke="#e4e8ed"/>
+<text x="1096" y="607" font-size="16" fill="#292929" font-weight="400">gearbox</text>
+<line x1="1080" y1="616" x2="1420" y2="616" stroke="#e4e8ed"/>
+<text x="1096" y="637" font-size="16" fill="#292929" font-weight="400">fuel</text>
+<line x1="1080" y1="646" x2="1420" y2="646" stroke="#e4e8ed"/>
+<text x="1096" y="667" font-size="16" fill="#292929" font-weight="400">seats</text>
+<line x1="1080" y1="676" x2="1420" y2="676" stroke="#e4e8ed"/>
+<text x="1096" y="697" font-size="16" fill="#292929" font-weight="400">price_per_day</text>
+<line x1="1080" y1="706" x2="1420" y2="706" stroke="#e4e8ed"/>
+<text x="1096" y="727" font-size="16" fill="#292929" font-weight="400">image</text>
+<line x1="1080" y1="736" x2="1420" y2="736" stroke="#e4e8ed"/>
+<text x="1096" y="757" font-size="16" fill="#292929" font-weight="400">image_credit</text>
+<line x1="1080" y1="766" x2="1420" y2="766" stroke="#e4e8ed"/>
+<text x="1096" y="787" font-size="16" fill="#292929" font-weight="400">description</text>
+<line x1="1080" y1="796" x2="1420" y2="796" stroke="#e4e8ed"/>
+<text x="1096" y="817" font-size="16" fill="#292929" font-weight="400">is_available</text>
+<rect x="60" y="940" width="340" height="166" rx="10" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+<path d="M60,986 V950 Q60,940 70,940 H390 Q400,940 400,950 V986 Z" fill="#1e324d"/>
+<text x="76" y="971" font-size="20" font-weight="700" fill="#fff">site_content</text>
+<text x="76" y="1007" font-size="16" fill="#b8860b" font-weight="700">id</text>
+<text x="386" y="1007" font-size="13" fill="#526880" text-anchor="end">PK</text>
+<line x1="60" y1="1016" x2="400" y2="1016" stroke="#e4e8ed"/>
+<text x="76" y="1037" font-size="16" fill="#292929" font-weight="400">slug</text>
+<text x="386" y="1037" font-size="13" fill="#526880" text-anchor="end">UNIQUE</text>
+<line x1="60" y1="1046" x2="400" y2="1046" stroke="#e4e8ed"/>
+<text x="76" y="1067" font-size="16" fill="#292929" font-weight="400">title</text>
+<line x1="60" y1="1076" x2="400" y2="1076" stroke="#e4e8ed"/>
+<text x="76" y="1097" font-size="16" fill="#292929" font-weight="400">body</text>
+<text x="460" y="1080" font-size="16" fill="#526880">Page texts (home, about, terms, contacts) are in site_content. Pages load them with AJAX.</text>
+</svg>

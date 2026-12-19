@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About us - CityCar</title>
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- This page has NO Bootstrap: only our own CSS (Flexbox, CSS Grid, media queries, CSS animations). -->
+    <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+    <header class="top">
+        <div class="top__inner">
+            <a class="logo" href="index.html">CityCar<span>.</span></a>
+            <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Open menu">
+            <label class="menu-button" for="menu-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+            <nav class="menu" aria-label="Main menu">
+                <a href="index.html">Home</a>
+                <a href="cars.html">Cars</a>
+                <a href="booking.html">Rent a car</a>
+                <a href="about.html" aria-current="page">About us</a>
+                <a href="terms.html">Terms</a>
+                <a href="contacts.html">Contacts</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <!-- Grid: text + photo -->
+        <section class="intro">
+            <div class="intro__text">
+                <p class="eyebrow">About us</p>
+                <h1 id="about-title">About CityCar</h1>
+                <div id="about-body"><p>Loading...</p></div>
+                <a class="button" href="cars.html">See our cars &rarr;</a>
+            </div>
+            <figure class="intro__photo">
+                <img src="images/hero/almaty-day.jpg" alt="Almaty city in the day, view from Kok-Tobe hill">
+                <figcaption>Photo: Dauren Nabijan / Wikimedia Commons, CC0</figcaption>
+            </figure>
+        </section>
+
+        <!-- Grid: 4 columns -> 2 -> 2 -->
+        <section class="stats" aria-label="CityCar in numbers">
+            <div class="stat"><strong data-stat="cars">-</strong><span>cars</span></div>
+            <div class="stat"><strong data-stat="locations">-</strong><span>pick-up places</span></div>
+            <div class="stat"><strong data-stat="rating">-</strong><span>average rating</span></div>
+            <div class="stat"><strong>24/7</strong><span>airport service</span></div>
+        </section>
+
+        <!-- Flexbox: cards move to a new line when there is no space -->
+        <section class="block">
+            <h2>Why people choose us</h2>
+            <div class="features">
+                <article class="feature"><span class="feature__icon">🛡️</span><h3>Insurance included</h3><p>The price per day already has insurance. No hidden fees.</p></article>
+                <article class="feature"><span class="feature__icon">⚡</span><h3>Request in 2 minutes</h3><p>Choose a car and dates online. We answer in one hour.</p></article>
+                <article class="feature"><span class="feature__icon">🏔️</span><h3>Cars for the mountains</h3><p>SUVs with all-wheel drive for Shymbulak, Medeu and Big Almaty Lake.</p></article>
+                <article class="feature"><span class="feature__icon">🧽</span><h3>Clean cars</h3><p>We wash and check every car before each trip.</p></article>
+            </div>
+        </section>
+
+        <!-- Grid with named areas (grid-template-areas) -->
+        <section class="block fleet">
+            <h2 class="fleet__title">Our cars</h2>
+            <div class="fleet__list" id="categories"></div>
+            <aside class="fleet__note">
+                <img src="images/hero/almaty-lake.jpg" alt="Big Almaty Lake in the mountains">
+                <div>
+                    <h3>Which class to choose?</h3>
+                    <p>For the city, an economy car is enough. For business, take a comfort car. For the mountains in winter, take an SUV. For a big group, take a minivan.</p>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Flexbox: pick-up places -->
+        <section class="block">
+            <h2>Where to get a car</h2>
+            <div class="locations" id="locations"></div>
+        </section>
+
+        <section class="block team">
+            <h2>Project team</h2>
+            <div class="team__list">
+                <div class="person"><div class="person__avatar">A</div><div><h3>Ali</h3><p>Full-stack developer</p></div></div>
+                <div class="person"><div class="person__avatar">N</div><div><h3>Nartilek</h3><p>Full-stack developer</p></div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom">
+        <p><strong>CityCar</strong> · Car rental in Almaty</p>
+        <p>Course project "Fundamentals of Web Technologies" · 2026</p>
+    </footer>
+
+    <script>
+        'use strict';
+        // The content of this page comes from the database with AJAX (fetch).
+        // This page has no Bootstrap and no common.js: only our own small code.
+        const escapeText = value => String(value ?? '').replace(/[&<>"']/g, ch => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+        async function getJson(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Loading error');
+            return response.json();
+        }
+
+        getJson('/api/content/about').then(({ content }) => {
+            document.querySelector('#about-title').textContent = content.title;
+            document.querySelector('#about-body').innerHTML = content.body.split('\n')
+                .map(line => `<p>${escapeText(line)}</p>`).join('');
+        }).catch(() => {
+            document.querySelector('#about-body').innerHTML = '<p>We could not load the text.</p>';
+        });
+
+        getJson('/api/stats').then(stats => {
+            document.querySelectorAll('[data-stat]').forEach(el => { el.textContent = stats[el.dataset.stat]; });
+        }).catch(() => {});
+
+        getJson('/api/categories').then(({ categories }) => {
+            document.querySelector('#categories').innerHTML = categories.map(c => `
+                <a class="category" href="cars.html?category=${c.id}">
+                    <h3>${escapeText(c.name)}</h3>
+                    <p>${escapeText(c.description)}</p>
+                    <span>${c.cars_count} cars &rarr;</span>
+                </a>`).join('');
+        }).catch(() => {});
+
+        getJson('/api/locations').then(({ locations }) => {
+            document.querySelector('#locations').innerHTML = locations.map(l => `
+                <div class="location">
+                    <h3>📍 ${escapeText(l.name)}</h3>
+                    <p>${escapeText(l.address)}</p>
+                    <p class="muted">${escapeText(l.working_hours)}</p>
+                </div>`).join('');
+        }).catch(() => {});
+    </script>
+</body>
+</html>

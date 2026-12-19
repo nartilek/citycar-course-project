@@ -1,0 +1,48 @@
+{% extends 'admin/base.html' %}
+{% set table = None %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Dashboard</h1>
+<div class="row g-3 mb-5">
+    {% for name, t in tables.items() %}
+    <div class="col-6 col-lg-3">
+        <a class="card stat-card h-100 text-decoration-none" href="/admin/{{ name }}">
+            <div class="card-body">
+                <p class="text-body-secondary small mb-1">{{ t.title }}</p>
+                <p class="h3 mb-0">{{ counts[name] }}</p>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="h4 mb-3">New requests</h2>
+{% if new_requests %}
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white">
+        <thead><tr><th>#</th><th>Client</th><th>Car</th><th>Dates</th><th>Total</th><th></th></tr></thead>
+        <tbody>
+        {% for r in new_requests %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.full_name }}</td>
+                <td>{{ r.car }}</td>
+                <td>{{ r.start_date }} → {{ r.end_date }}</td>
+                <td>{{ '{:,}'.format(r.total_price).replace(',', ' ') }} ₸</td>
+                <td class="text-end text-nowrap">
+                    <form class="d-inline" method="post" action="/admin/requests/{{ r.id }}/status">
+                        <button class="btn btn-sm btn-success" name="status" value="approved">Approve</button>
+                    </form>
+                    <form class="d-inline" method="post" action="/admin/requests/{{ r.id }}/status">
+                        <button class="btn btn-sm btn-outline-danger" name="status" value="rejected">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-body-secondary">There are no new requests.</p>
+{% endif %}
+{% endblock %}

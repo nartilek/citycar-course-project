@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cars - CityCar</title>
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header id="site-header"></header>
+    <section class="page-head">
+        <div class="container">
+            <p class="eyebrow text-white-50 mb-1">Catalog</p>
+            <h1 class="mb-2">Our cars</h1>
+            <p>Search and filters work without page reload. The data comes from the server with AJAX.</p>
+        </div>
+    </section>
+
+    <main class="container flex-grow-1 py-5">
+        <div class="row g-4">
+            <!-- Filters -->
+            <aside class="col-lg-3">
+                <form id="filters" class="card card-body form-card sticky-box" role="search" aria-label="Catalog filters">
+                    <h2 class="h6 fw-bold mb-3"><i class="bi bi-sliders"></i> Filters</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="q">Search</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input class="form-control" type="search" id="q" name="q" placeholder="For example, Toyota" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="category">Class</label>
+                        <select class="form-select" id="category" name="category">
+                            <option value="">All classes</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="gearbox">Gearbox</label>
+                        <select class="form-select" id="gearbox" name="gearbox">
+                            <option value="">Any</option>
+                            <option>Automatic</option>
+                            <option>Manual</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="max_price">Price up to: <strong id="price-label">any</strong></label>
+                        <input class="form-range" type="range" id="max_price" name="max_price" min="10000" max="40000" step="1000" value="40000">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="seats">Seats (minimum)</label>
+                        <select class="form-select" id="seats" name="seats">
+                            <option value="">Any</option>
+                            <option value="5">5</option>
+                            <option value="7">7</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="sort">Sort by</label>
+                        <select class="form-select" id="sort" name="sort">
+                            <option value="price_asc">Price: low to high</option>
+                            <option value="price_desc">Price: high to low</option>
+                            <option value="rating">Rating</option>
+                            <option value="year">Newest first</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-outline-secondary" type="reset"><i class="bi bi-arrow-counterclockwise"></i> Reset filters</button>
+                </form>
+            </aside>
+
+            <!-- Results -->
+            <section class="col-lg-9" aria-labelledby="results-count">
+                <p id="results-count" class="fw-bold" aria-live="polite">Loading...</p>
+                <div class="row g-4" id="cars"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/common.js"></script>
+    <script src="js/catalog.js"></script>
+</body>
+</html>

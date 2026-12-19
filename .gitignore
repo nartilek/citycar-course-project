@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+*.log
+tools/download_log.txt
+# The database is made on the first start (python db.py or python app.py).
+database/citycar.db

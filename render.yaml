@@ -1,0 +1,16 @@
+# Render.com settings (Blueprint). Render reads this file and makes the web service.
+services:
+  - type: web
+    name: citycar
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # One worker, because SQLite works best with one process.
+    startCommand: gunicorn app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY        # random key for sessions, Render makes it
+        generateValue: true
+      - key: ADMIN_PASSWORD    # random admin password, Render makes it (see Environment tab)
+        generateValue: true

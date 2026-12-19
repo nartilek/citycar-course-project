@@ -1,0 +1,50 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ config.title }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">{{ config.title }} <span class="badge text-bg-secondary align-middle fs-6">{{ rows|length }}</span></h1>
+    <a class="btn btn-primary" href="/admin/{{ table }}/new">+ Add</a>
+</div>
+
+<form class="mb-3" method="get" role="search">
+    <div class="input-group">
+        <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search in this table" aria-label="Search in this table">
+        <button class="btn btn-outline-secondary">Search</button>
+        {% if q %}<a class="btn btn-outline-secondary" href="/admin/{{ table }}">Clear</a>{% endif %}
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white">
+        <thead>
+            <tr>
+                {% for col in columns %}<th>{{ labels.get(col, col) }}</th>{% endfor %}
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                {% for col in columns %}
+                <td>
+                    {% if col in options %}{{ options[col].get(row[col], row[col]) }}
+                    {% elif col == 'status' %}<span class="badge status-{{ row[col] }}">{{ status_labels[row[col]] }}</span>
+                    {% elif col == 'is_available' %}{{ 'Yes' if row[col] else 'No' }}
+                    {% else %}{{ row[col]|string|truncate(60) }}{% endif %}
+                </td>
+                {% endfor %}
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" href="/admin/{{ table }}/{{ row.id }}/edit">Edit</a>
+                    <form class="d-inline" method="post" action="/admin/{{ table }}/{{ row.id }}/delete"
+                          onsubmit="return confirm('Delete record #{{ row.id }}? You cannot undo this.');">
+                        <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="{{ columns|length + 1 }}" class="text-center text-body-secondary py-4">No records.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
