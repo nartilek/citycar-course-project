@@ -102,7 +102,7 @@ a { color: var(--cc-accent); }
     background: linear-gradient(100deg, var(--cc-hero-overlay) 0%, rgba(0, 0, 0, .25) 60%, rgba(0, 0, 0, .05) 100%);
     transition: background .6s;
 }
-.hero-content { position: relative; z-index: 2; padding: 6rem 0 5rem; }
+.hero-content { position: relative; z-index: 2; padding-top: 6rem; padding-bottom: 5rem; }
 .hero h1 { font-size: var(--cc-hero-title); font-weight: 800; line-height: 1.05; max-width: 20ch; transition: font-size .4s; }
 .hero .lead { max-width: 46ch; color: rgba(255, 255, 255, .88); }
 .hero .eyebrow { color: #fff; opacity: .85; }
@@ -266,6 +266,7 @@ a { color: var(--cc-accent); }
     .hero { min-height: 70vh; }
     .hero h1 { font-size: calc(var(--cc-hero-title) * .68); }
     .stats-band { margin-top: -2rem; }
+    .photo-note { bottom: 2.6rem; font-size: .62rem; }
 }
 
 /* People who turn off animations in their system settings get a calm page */
